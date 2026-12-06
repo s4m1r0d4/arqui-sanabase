@@ -1,0 +1,26 @@
+{
+  "name": "sanabase-graphql",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API GraphQL de Sanabase con Node.js, Apollo Server, Express y MongoDB",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.0.0",
+    "@as-integrations/express4": "^1.1.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "graphql": "^16.10.0",
+    "jose": "^6.2.3",
+    "mongoose": "^8.9.5"
+  }
+}

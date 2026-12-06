@@ -1,0 +1,22 @@
+{
+  "name": "sanabase-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST de Sanabase con Node.js, Express y MongoDB",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jose": "^6.2.3",
+    "mongoose": "^8.9.5"
+  }
+}

@@ -129,6 +129,7 @@ export function PatientsDashboard({ session }: PatientsDashboardProps) {
     return (
       <div className="mx-auto max-w-3xl">
         <PatientForm
+          key={selectedPatient?.id ?? "new-patient"}
           patient={selectedPatient || undefined}
           onSubmit={handleFormSubmit}
           onCancel={handleCancel}

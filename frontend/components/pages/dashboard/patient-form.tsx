@@ -48,30 +48,33 @@ const initialFormData: PatientFormData = {
   notes: "",
 };
 
+function buildFormData(patient?: Patient): PatientFormData {
+  if (!patient) {
+    return { ...initialFormData };
+  }
+
+  return {
+    fullName: patient.fullName,
+    age: patient.age,
+    gender: patient.gender,
+    birthDate: patient.birthDate,
+    phone: patient.phone,
+    address: patient.address,
+    email: patient.email,
+    bloodType: patient.bloodType,
+    allergies: patient.allergies,
+    medicalHistory: patient.medicalHistory,
+    consultationReason: patient.consultationReason,
+    notes: patient.notes,
+  };
+}
+
 export function PatientForm({ patient, onSubmit, onCancel, isLoading }: PatientFormProps) {
-  const [formData, setFormData] = useState<PatientFormData>(initialFormData);
+  const [formData, setFormData] = useState<PatientFormData>(() => buildFormData(patient));
   const isEditing = !!patient;
 
   useEffect(() => {
-    if (patient) {
-      setFormData({
-        fullName: patient.fullName,
-        age: patient.age,
-        gender: patient.gender,
-        birthDate: patient.birthDate,
-        phone: patient.phone,
-        address: patient.address,
-        email: patient.email,
-        bloodType: patient.bloodType,
-        allergies: patient.allergies,
-        medicalHistory: patient.medicalHistory,
-        consultationReason: patient.consultationReason,
-        notes: patient.notes,
-      });
-      return;
-    }
-
-    setFormData(initialFormData);
+    setFormData(buildFormData(patient));
   }, [patient]);
 
   const handleSubmit = async (e: React.FormEvent) => {
